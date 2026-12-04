@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use PORTER in academic work, please cite this software."
+title: "PORTER: Port-Response Elimination and Reverse Differentiation on GPUs"
+version: "1.0.0"
+license: AGPL-3.0-or-later
+type: software
+repository-code: "https://github.com/lucian-dw/PORTER"
+authors:
+  - family-names: "Wu"
+    given-names: "Dalong"
+    affiliation: "Shanghai Jiao Tong University"
+abstract: >-
+  GPU-resident nested-dissection solver for exact port-to-port Green's matrices
+  G = (A^{-1})_{PP} and interior-field-free diagonal VJP / Born JVP
+  differentiation of 2D local 9-point complex sparse linear systems.
+# Fill in the paper arXiv / DOI / journal metadata once available:
+# preferred-citation:
+#   type: article
+#   title: "..."
+#   authors:
+#     - family-names: "Wu"
+#       given-names: "Dalong"
+#   journal: "SIAM Journal on Scientific Computing"
+#   year: 2026
+#   doi: "10.1137/..."

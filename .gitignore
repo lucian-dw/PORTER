@@ -1,0 +1,29 @@
+# Build artifacts
+build/
+build_*/
+*.o
+*.obj
+*.so
+*.dll
+*.lib
+*.exp
+*.pdb
+*.fingerprint
+build_manifest.json
+porter_smoke
+porter_smoke.exe
+
+# Python packaging & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg
+
+# Local symbolic plan caches & example outputs
+cache*/
+.native-plan-*/
+*.npz
+manifest.json

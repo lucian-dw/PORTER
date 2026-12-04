@@ -1,0 +1,28 @@
+name: CPU Regression & Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  cpu-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU package & dev tools
+        run: |
+          python -m pip install --upgrade pip "setuptools>=68"
+          python -m pip install -e ".[dev]" --no-build-isolation
+      - name: Lint with ruff
+        run: ruff check python tests examples build.py
+      - name: Check C/C++ public & host-only headers compile standalone
+        run: |
+          printf '#include "porter.h"\n' | gcc -fsyntax-only -std=c11 -Wall -Wextra -Werror -Iinclude -x c -
+          printf '#include "porter.h"\n' | g++ -fsyntax-only -std=c++17 -Wall -Wextra -Werror -Iinclude -x c++ -
+          printf '#include "runtime_metadata.h"\n' | g++ -fsyntax-only -std=c++17 -Wall -Wextra -Werror -Isrc -x c++ -
+      - name: Run CPU symbolic, contract & ABI consistency tests
+        run: pytest tests/test_symbolic_cpu.py

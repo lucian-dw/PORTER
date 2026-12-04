@@ -1,0 +1,18 @@
+PORTER
+Copyright (C) 2026 Dalong Wu
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+See LICENSE for the full GNU AGPL-3.0 terms.
+
+Algorithmic Provenance:
+- The host nested-dissection symbolic ordering (python/porter/plan.py) and
+  four-block frontal Schur layout (src/frontal.cu, src/runtime/*.inc)
+  implement the PORTER port-response elimination and ancestor-closed
+  risk-guarded reverse differentiation algorithm described in the companion
+  manuscript (see CITATION.cff).
+- No third-party proprietary code, patient data, or prebuilt CUDA/LibTorch
+  binaries are distributed in this repository.

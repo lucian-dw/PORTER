@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "porter-solver"
+dynamic = ["version"]
+description = "GPU port-response elimination and exact diagonal differentiation for 2D local-stencil sparse PDEs"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Dalong Wu" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+keywords = [
+    "scientific-computing",
+    "sparse-direct-solver",
+    "helmholtz",
+    "full-waveform-inversion",
+    "differentiable-physics",
+    "adjoint-method",
+    "cuda",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Repository = "https://github.com/lucian-dw/PORTER"
+Issues = "https://github.com/lucian-dw/PORTER/issues"
+
+[project.optional-dependencies]
+torch = ["torch>=2.2"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[tool.setuptools.dynamic]
+version = { attr = "porter._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.setuptools.package-data]
+porter = ["libporter.so", "porter.dll"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731"]
