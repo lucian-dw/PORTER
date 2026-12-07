@@ -1,5 +1,8 @@
 # PORTER
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.07710-b31b1b.svg)](https://arxiv.org/abs/2612.07710)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+
 **PORTER** (*Port-Response Elimination and Reverse Differentiation*) computes
 exact port-to-port Green's matrices $G = (A^{-1})_{PP}$ and exact
 multi-experiment adjoint gradients for 2D local-stencil sparse PDEs along a
@@ -36,7 +39,7 @@ PyTorch interface (`porter.torch`).
 
 ## Paper Benchmarks & Highlights
 
-Core solver times ($T_{\mathrm{core}}$, mean per complete inversion) from the companion manuscript (Table 3; unified CUDA 13.0 / PyTorch 2.14.1 / cuDSS 1.0 stack):
+Core solver times ($T_{\mathrm{core}}$, mean per complete inversion) from the companion manuscript ([arXiv:2612.07710](https://arxiv.org/abs/2612.07710), Table 3; unified CUDA 13.0 / PyTorch 2.14.1 / cuDSS 1.0 stack):
 
 | Benchmark ($801 \times 801$, NVIDIA A100) | Direct-Adjoint (cuDSS) | Response-Block (cuDSS) | ST-Exp (same tree) | **PORTER** | **Speedup vs. Direct-Adjoint** |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -306,4 +309,15 @@ and open-source research use is freely permitted under AGPL-3.0; closed-source
 commercial use or redistribution requires compliance with AGPL-3.0 or a separate
 commercial license from the author (`dalongwu@sjtu.edu.cn`).
 
-If PORTER contributes to your research, please cite it using [CITATION.cff](CITATION.cff).
+If PORTER contributes to your research, please cite the companion paper ([arXiv:2612.07710](https://arxiv.org/abs/2612.07710)) or use [CITATION.cff](CITATION.cff):
+
+```bibtex
+@article{wu2026porter,
+  title   = {Reverse-Mode Differentiation through Port-Preserving Elimination Trees for Multi-Experiment Inverse Problems},
+  author  = {Wu, Dalong},
+  journal = {arXiv preprint arXiv:2612.07710},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.07710},
+  url     = {https://arxiv.org/abs/2612.07710}
+}
+```
